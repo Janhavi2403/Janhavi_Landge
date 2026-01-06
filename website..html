@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Janhavi Landge - Portfolio</title>
+    <style>
+{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        header {
+            background: linear-gradient(135deg, #cb7ac3 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.3em;
+            opacity: 0.9;
+        }
+
+        .menu-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            cursor: pointer;
+            z-index: 200;
+            background: rgba(112, 3, 81, 0.447);
+            padding: 10px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .menu-icon:hover {
+            background: rgba(206, 17, 153, 0.3);
+        }
+
+        .menu-icon div {
+            width: 30px;
+            height: 4px;
+            background: rgb(243, 241, 243);
+            margin: 6px 0;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        .menu-icon.active div:nth-child(1) {
+            transform: rotate(-45deg) translate(-8px, 6px);
+        }
+
+        .menu-icon.active div:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-icon.active div:nth-child(3) {
+            transform: rotate(45deg) translate(-8px, -6px);
+        }
+
+        .side-menu {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100vh;
+            background: rgb(245, 244, 245);
+            box-shadow: -2px 0 10px rgba(11, 2, 2, 0.2);
+            transition: right 0.3s ease;
+            z-index: 150;
+            padding: 80px 20px 20px;
+        }
+
+        .side-menu.active {
+            right: 0;
+        }
+
+        .side-menu ul {
+            list-style: none;
+        }
+
+        .side-menu li {
+            margin: 20px 0;
+        }
+
+        .side-menu a {
+            text-decoration: none;
+            color: #333;
+            font-size: 1.2em;
+            font-weight: 600;
+            display: block;
+            padding: 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .side-menu a:hover {
+            background: linear-gradient(135deg, #690368 0%, #601f5d 100%);
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        section {
+            background: rgb(250, 249, 249);
+            margin: 30px 0;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgb(99, 4, 99);
+        }
+
+        h2 {
+            color: #0f0101;
+            margin-bottom: 20px;
+            font-size: 2em;
+            border-bottom: 3px solid #8d0984;
+            padding-bottom: 10px;
+        }
+
+        .about-content {
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+
+        .education-item {
+            padding: 20px;
+            background: #edc6edd8;
+            border-left: 4px solid #470344;
+            margin-bottom: 15px;
+        }
+
+        .education-item h3 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .education-item p {
+            color: #090000;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .skill-item {
+            background: linear-gradient(135deg, #810691 0%, #934e8be4 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-card {
+            background: #fefcfe;
+            padding: 25px;
+            border-radius: 8px;
+            border: 2px solid #b16bb4;
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            border-color: #ae3bac;
+            box-shadow: 0 5px 15px rgba(149, 29, 156, 0.3);
+        }
+
+        .project-card h3 {
+            color: #0a0a0a;
+            margin-bottom: 10px;
+        }
+
+        .project-card p {
+            color: #0a0a0a;
+            margin-bottom: 15px;
+        }
+
+        .project-tech {
+            display: inline-block;
+            background: #8d0490;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-right: 10px;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+        }
+
+        .contact-info {
+            font-size: 1.1em;
+            line-height: 2;
+        }
+
+        .contact-info a {
+            color: #c345ecdf;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay" id="overlay"></div>
+
+    <header>
+        <div class="menu-icon" id="menuIcon">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <h1>Janhavi Landge🎀💗</h1>
+        <p>TE Computer Engineering Student | Java Developer</p>
+    </header>
+
+    <nav class="side-menu" id="sideMenu">
+        <ul>
+            <li><a href="#about" class="menu-link">About</a></li>
+            <li><a href="#education" class="menu-link">Education</a></li>
+            <li><a href="#skills" class="menu-link">Skills</a></li>
+            <li><a href="#projects" class="menu-link">Projects</a></li>
+            <li><a href="#contact" class="menu-link">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section id="about">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <p>Heyy! I'm Janhavi Landge, a passionate Computer Engineering student currently in my third year. I have a strong foundation in programming and software development, with expertise in Core Java. I enjoy building practical applications and solving real-world problems through code.</p>
+            </div>
+        </section>
+
+        <section id="education">
+            <h2>Education</h2>
+            <div class="education-item">
+                <h3>Bachelor of Engineering in Computer Engineering</h3>
+                <p><strong>Current Year:</strong> Third Year</p>
+                <p>Focused on software development, data structures, algorithms, and object-oriented programming principles.</p>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-item">Core Java</div>
+                <div class="skill-item">OOP Concepts</div>
+                <div class="skill-item">Problem Solving</div>
+                <div class="skill-item">Software Development</div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>Projects</h2>
+            <div class="project-card">
+                <h3>To-Do List Application</h3>
+                <p>A functional task management application that allows users to add, update, and delete tasks. Built with Core Java, this project demonstrates my understanding of object-oriented programming, data handling, and user interface design.</p>
+                <span class="project-tech">Java</span>
+                <span class="project-tech">OOP</span>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Contact</h2>
+            <div class="contact-info">
+                <p>✉️ Email: janhavilandge05@gmail.com</p>
+                <p>📱 Phone: +91 7620570683</p>
+                <p>💼 LinkedIn: linkedin.com/in/janhavi-landge</p>
+                <p>💻 GitHub: github.com/janhavi-landge</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Janhavi Landge.Always open to chat💕.Stay Connected🤗</p>
+    </footer>
+
+    <script>
+        const menuIcon = document.getElementById('menuIcon');
+        const sideMenu = document.getElementById('sideMenu');
+        const overlay = document.getElementById('overlay');
+        const menuLinks = document.querySelectorAll('.menu-link');
+
+        menuIcon.addEventListener('click', () => {
+            menuIcon.classList.toggle('active');
+            sideMenu.classList.toggle('active');
+            overlay.classList.toggle('active');
+        });
+
+        overlay.addEventListener('click', () => {
+            menuIcon.classList.remove('active');
+            sideMenu.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menuIcon.classList.remove('active');
+                sideMenu.classList.remove('active');
+                overlay.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html> 
